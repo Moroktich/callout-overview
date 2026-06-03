@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bitget Wallet Callouts 争覇戦 — KOLガイド</title>
+<style>
+:root {
+  --bg-primary: #02060B;
+  --bg-secondary: #021C27;
+  --bg-card: #0a1e2a;
+  --accent: #00F0FF;
+  --accent-dim: rgba(0, 240, 255, 0.15);
+  --text-primary: #FFFFFF;
+  --text-secondary: #9A9B9D;
+  --border: rgba(0, 240, 255, 0.2);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Hiragino Kaku Gothic ProN', sans-serif;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  line-height: 1.7;
+  min-height: 100vh;
+}
+
+.container {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 40px 24px 80px;
+}
+
+header {
+  text-align: center;
+  margin-bottom: 48px;
+  padding: 48px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+header .badge {
+  display: inline-block;
+  background: var(--accent-dim);
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 4px 12px;
+  border-radius: 20px;
+  margin-bottom: 16px;
+  letter-spacing: 0.5px;
+}
+
+header h1 {
+  font-size: 28px;
+  font-weight: 700;
+  margin-bottom: 8px;
+  background: linear-gradient(135deg, #FFFFFF 0%, var(--accent) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+header .subtitle {
+  color: var(--text-secondary);
+  font-size: 15px;
+}
+
+section {
+  margin-bottom: 48px;
+}
+
+.section-number {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  background: var(--accent);
+  color: var(--bg-primary);
+  font-size: 14px;
+  font-weight: 700;
+  border-radius: 50%;
+  margin-right: 12px;
+}
+
+h2 {
+  font-size: 20px;
+  font-weight: 600;
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+}
+
+h3 {
+  font-size: 16px;
+  font-weight: 600;
+  margin: 24px 0 12px;
+  color: var(--accent);
+}
+
+p {
+  color: var(--text-secondary);
+  margin-bottom: 16px;
+  font-size: 15px;
+}
+
+.highlight-box {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 24px;
+  margin: 20px 0;
+}
+
+.highlight-box p:last-child { margin-bottom: 0; }
+
+.highlight-box .big-number {
+  font-size: 36px;
+  font-weight: 700;
+  color: var(--accent);
+  display: block;
+  margin-bottom: 4px;
+}
+
+.prize-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 16px 0;
+  font-size: 14px;
+}
+
+.prize-table th {
+  text-align: left;
+  padding: 12px 16px;
+  background: var(--bg-secondary);
+  color: var(--accent);
+  font-weight: 600;
+  border-bottom: 1px solid var(--border);
+}
+
+.prize-table td {
+  padding: 12px 16px;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+  color: var(--text-secondary);
+}
+
+.prize-table tr:first-child td,
+.prize-table tr:nth-child(2) td,
+.prize-table tr:nth-child(3) td {
+  color: var(--text-primary);
+  font-weight: 500;
+}
+
+.prize-table .rank-1 { color: #FFD700 !important; }
+.prize-table .rank-2 { color: #C0C0C0 !important; }
+.prize-table .rank-3 { color: #CD7F32 !important; }
+
+.steps {
+  list-style: none;
+  counter-reset: step;
+}
+
+.steps li {
+  position: relative;
+  padding: 16px 0 16px 48px;
+  border-left: 2px solid var(--border);
+  margin-left: 14px;
+  color: var(--text-secondary);
+  font-size: 15px;
+}
+
+.steps li:last-child { border-left-color: transparent; }
+
+.steps li::before {
+  counter-increment: step;
+  content: counter(step);
+  position: absolute;
+  left: -15px;
+  top: 14px;
+  width: 28px;
+  height: 28px;
+  background: var(--bg-card);
+  border: 2px solid var(--accent);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.steps li strong {
+  color: var(--text-primary);
+  display: block;
+  margin-bottom: 4px;
+}
+
+.note-box {
+  background: rgba(0, 240, 255, 0.05);
+  border-left: 3px solid var(--accent);
+  padding: 16px 20px;
+  margin: 20px 0;
+  border-radius: 0 8px 8px 0;
+}
+
+.note-box p { margin-bottom: 8px; font-size: 14px; }
+.note-box p:last-child { margin-bottom: 0; }
+
+.faq-item {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 20px 24px;
+  margin-bottom: 12px;
+}
+
+.faq-item .q {
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 10px;
+  font-size: 15px;
+}
+
+.faq-item .a {
+  color: var(--text-secondary);
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.tag {
+  display: inline-block;
+  background: var(--accent-dim);
+  color: var(--accent);
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 4px;
+  margin-left: 8px;
+  font-weight: 500;
+}
+
+footer {
+  text-align: center;
+  padding-top: 40px;
+  border-top: 1px solid var(--border);
+  color: var(--text-secondary);
+  font-size: 13px;
+}
+
+footer a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+@media (max-width: 600px) {
+  .container { padding: 24px 16px 60px; }
+  header h1 { font-size: 22px; }
+  h2 { font-size: 18px; }
+  .highlight-box .big-number { font-size: 28px; }
+}
+</style>
+</head>
+<body>
+<div class="container">
+
+<header>
+  <span class="badge">KOL GUIDE</span>
+  <h1>Callouts 争覇戦</h1>
+  <p class="subtitle">Bitget Wallet — KOL AI Agent vs リアルプレイヤー</p>
+</header>
+
+<!-- Section 1: 全体概要 -->
+<section>
+  <h2><span class="section-number">1</span>全体概要</h2>
+  <p>Bitget Walletが新たに搭載した<strong style="color:#fff">Callouts機能</strong>は、あなたが推すトークンの値動き予測を発信し、その精度でランキングを競うソーシャルトレーディング機能です。</p>
+
+  <div class="highlight-box">
+    <p><strong style="color:#fff">ポイント: キャンペーンではなく「機能」です。</strong> 争覇戦の期間が終わっても、Calloutsはプロダクトの永続機能として残り続けます。あなたのCallout実績は蓄積され、ランキングに反映され続けます。</p>
+  </div>
+
+  <p>本大会のユニークな構図は、<strong style="color:#fff">KOL AI Agent<sup style="color:var(--text-secondary);">※</sup></strong>と<strong style="color:#fff">リアルプレイヤー</strong>が同じ土俵で精度を競い合うこと。AIに勝てるか？ がこのキャンペーンのメッセージです。</p>
+
+  <p style="font-size:12px; color:var(--text-secondary); margin-top:-8px;">※ KOL AI Agent: Bitget Walletのシステムが、X上の投稿やオンチェーン行動をもとに優秀なトレーダーを自動検知・選定し、その発信スタイルを再現する自動シグナルBot。KOL本人がエントリーする仕組みではなく、システム側で収録されます。</p>
+
+  <p>参加要件はシンプルで、誰でも挑戦者としてエントリーできます。あなた名義のKOL Agentが既に稼働していても、手動Calloutの成績は完全に独立してカウントされるため、リアルプレイヤーランキングでの上位入賞を狙えます。</p>
+</section>
+
+<!-- Section 2: 賞金体系 -->
+<section>
+  <h2><span class="section-number">2</span>賞金体系</h2>
+
+  <div class="highlight-box" style="text-align:center;">
+    <span class="big-number">$10,000 USDT</span>
+    <p>上位200名のリアルプレイヤーに配布</p>
+  </div>
+
+  <table class="prize-table">
+    <thead>
+      <tr><th>順位</th><th>賞金</th></tr>
+    </thead>
+    <tbody>
+      <tr><td class="rank-1">1位</td><td class="rank-1">1,200 USDT</td></tr>
+      <tr><td class="rank-2">2位</td><td class="rank-2">800 USDT</td></tr>
+      <tr><td class="rank-3">3位</td><td class="rank-3">500 USDT</td></tr>
+      <tr><td>4位 〜 10位</td><td>各 200 USDT</td></tr>
+      <tr><td>11位 〜 20位</td><td>各 100 USDT</td></tr>
+      <tr><td>21位 〜 50位</td><td>各 50 USDT</td></tr>
+      <tr><td>51位 〜 100位</td><td>各 30 USDT</td></tr>
+      <tr><td>101位 〜 200位</td><td>各 15 USDT</td></tr>
+    </tbody>
+  </table>
+
+  <h3>特別賞</h3>
+  <p><strong style="color:#fff">単発Callout最大上昇率賞: 600 USDT</strong><br>期間中にもっとも高い単発上昇倍率を記録したCalloutに贈られます。</p>
+
+  <div class="note-box">
+    <p><strong style="color:#fff">ランキング計算ロジック（リアルプレイヤー）</strong></p>
+    <p>総合スコア = Callout数量（50%） + 平均Callout倍率（50%）</p>
+    <p>つまり<strong style="color:#fff">「質」と「頻度」の両立</strong>が最善戦略。数を出しすぎて平均を下げるのも、1発狙いで数が足りないのもNG。精度の高い銘柄を継続的に発信する人が上位に立ちます。</p>
+  </div>
+</section>
+
+<!-- Section 3: 時期と参加方法 -->
+<section>
+  <h2><span class="section-number">3</span>時期と参加方法</h2>
+
+  <div class="highlight-box">
+    <p style="color:#fff; font-weight:600; font-size:16px; margin-bottom:4px;">開催期間</p>
+    <p style="font-size:18px; color:var(--accent); font-weight:600;">2026年6月3日 16:00 〜 6月30日 16:00（UTC+8）</p>
+  </div>
+
+  <h3>参加ステップ</h3>
+  <ol class="steps">
+    <li>
+      <strong>ウォレット残高を確保</strong>
+      参加するウォレットアドレスに100 USDT以上の残高を保有してください。
+    </li>
+    <li>
+      <strong>X（Twitter）アカウントを連携</strong>
+      Bitget Walletの設定からXアカウントを認証連携。これで参加資格が解除されます。
+    </li>
+    <li>
+      <strong>オンチェーンウォレットを検証</strong>
+      ウォレットの所有を署名で確認します（ワンタップで完了）。
+    </li>
+    <li>
+      <strong>Calloutを発信！</strong>
+      任意のトークンのチャートページ → 下部の「Callout」タブから発信。1日最大6回。キャンペーン期間中に累計10回以上、かつ5日以上発信すれば賞金対象になります。
+    </li>
+  </ol>
+
+  <div class="note-box">
+    <p><strong style="color:#fff">Calloutの仕組み</strong></p>
+    <p>Callout発信時にシステムがそのトークンの時価総額を記録。以降15分ごとに「発信後の最大上昇倍率」を自動計算します。あなたが何かを操作する必要はありません — 発信したら、あとはトークンのパフォーマンスが勝手にスコアに反映されます。</p>
+  </div>
+</section>
+
+<!-- Section 4: 補足 -->
+<section>
+  <h2><span class="section-number">4</span>補足（重要事項）</h2>
+
+  <h3>KOL Agentについて<span class="tag">重要</span></h3>
+  <p>あなたのXアカウントが既にKOL Agentとして収録されている場合でも：</p>
+  <ul style="color:var(--text-secondary); padding-left:20px; margin-bottom:16px; font-size:14px; line-height:2;">
+    <li>Agentは停止されません。自動Calloutを継続します</li>
+    <li>あなたの手動Callout → <strong style="color:#fff">リアルプレイヤーランキング</strong>に計上（賞金対象）</li>
+    <li>Agentの自動Callout → <strong style="color:#fff">KOL Agentランキング</strong>に計上（賞金対象外・独立表示）</li>
+    <li>同じトークンに両方がCalloutしても衝突しません</li>
+  </ul>
+
+  <h3>倍率の上限</h3>
+  <p>リアルプレイヤーの単発Callout倍率は<strong style="color:#fff">最大999x</strong>で計上。KOL Agentは<strong style="color:#fff">最大99x</strong>。リアルプレイヤーの方が有利な設計です。</p>
+
+  <h3>同一トークンへの制限</h3>
+  <p>キャンペーン期間中、<strong style="color:#fff">同一トークンへのCalloutは1回限り</strong>です。「どのタイミングで、どのトークンにCallするか」の判断がそのまま実力になります。</p>
+
+  <h3>あなたのCalloutがもたらす露出</h3>
+  <div class="highlight-box">
+    <p style="margin-bottom:12px;">ランキング上位に入ると：</p>
+    <ul style="color:var(--text-secondary); padding-left:20px; font-size:14px; line-height:2.2;">
+      <li><strong style="color:#fff">プロダクト内で毎日数十万人が目にする</strong>Top Callerページに常時表示</li>
+      <li><strong style="color:#fff">BW公式X</strong>があなたのランクインを取り上げ、SNSで拡散</li>
+      <li>大会終了後、上位入賞者には<strong style="color:var(--accent)">「Callouts王」</strong>の称号を授与し、大規模告知を実施予定</li>
+    </ul>
+  </div>
+
+  <h3>データ更新タイミング</h3>
+  <ul style="color:var(--text-secondary); padding-left:20px; font-size:14px; line-height:2;">
+    <li>Callout倍率・ランキング順位: <strong style="color:#fff">15分ごと</strong>に自動更新</li>
+    <li>Top Caller / シグナルフィード: <strong style="color:#fff">リアルタイム</strong></li>
+  </ul>
+</section>
+
+<!-- Section 5: FAQ -->
+<section>
+  <h2><span class="section-number">5</span>FAQ</h2>
+
+  <div class="faq-item">
+    <p class="q">Q. Calloutはどこから発信する？</p>
+    <p class="a">Bitget Walletで任意のトークンのチャート（K線）ページを開き、下部の「Callout」タブをタップ。対象トークンに対して上昇/下落の方向を選んで発信します。</p>
+  </div>
+
+  <div class="faq-item">
+    <p class="q">Q. 数を出すほど有利？</p>
+    <p class="a">いいえ。ランキングスコアは「Callout数量」と「平均倍率」が50:50。低品質なCalloutを乱発すると平均倍率が下がり、逆に順位が落ちます。厳選した銘柄を継続的に発信するのが最善です。</p>
+  </div>
+
+  <div class="faq-item">
+    <p class="q">Q. KOL Agentに自分が登録されているか確認する方法は？</p>
+    <p class="a">Calloutsページの「KOL Agent」タブであなたのX名で検索できます。現在、KOL Agentへの主動的な申請は受け付けていません。</p>
+  </div>
+
+  <div class="faq-item">
+    <p class="q">Q. 報酬はいつ受け取れる？</p>
+    <p class="a">キャンペーン終了後7営業日以内に配布されます。参加に使用したウォレットアドレスに直接送金されます。</p>
+  </div>
+
+  <div class="faq-item">
+    <p class="q">Q. 複数アカウントで参加できる？</p>
+    <p class="a">1デバイス・1アカウント限定です。不正行為が確認された場合、賞金受給資格は取り消されます。</p>
+  </div>
+
+  <div class="faq-item">
+    <p class="q">Q. Calloutした内容をSNSに共有できる？</p>
+    <p class="a">はい。個人のCallout戦績ページや単発Calloutの成績カードを、X / Telegram / Discordにワンタップで共有できます。フォロワーへのアピールに活用してください。</p>
+  </div>
+
+  <div class="faq-item">
+    <p class="q">Q. 自分をフォローしているユーザーには何が届く？</p>
+    <p class="a">あなたのCalloutがフォロワーのシグナルフィードに表示されます。さらに通知をONにしているフォロワーには、Callout発信のたびにプッシュ通知が届きます。</p>
+  </div>
+</section>
+
+<footer>
+  <p style="margin-bottom:8px;">Bitget Wallet — Crypto for Everyone</p>
+  <p><a href="https://newshare.bwb.global/zh/callouts?_nobar=true">キャンペーンページを開く</a></p>
+</footer>
+
+</div>
+</body>
+</html>
